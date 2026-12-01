@@ -1,0 +1,7 @@
+.tools/
+plugins/
+dist/
+build/
+mock_requests.jsonl
+mock_queue.jsonl
+.DS_Store

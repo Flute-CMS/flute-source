@@ -1,0 +1,5 @@
+.tools/
+plugins/
+dist/
+build/
+.DS_Store

@@ -1,0 +1,221 @@
+"Phrases"
+{
+	"Not configured"
+	{
+		"en"	"The server is not connected to the site yet."
+		"ru"	"Сервер ещё не подключён к сайту."
+		"ua"	"Сервер ще не підключено до сайту."
+	}
+	"Site unreachable"
+	{
+		"en"	"The site is unreachable, try again later."
+		"ru"	"Сайт недоступен, попробуйте позже."
+		"ua"	"Сайт недоступний, спробуйте пізніше."
+	}
+	"No Steam ID"
+	{
+		"en"	"Your Steam ID is not verified yet — try again in a few seconds."
+		"ru"	"Steam ID ещё не подтверждён — попробуйте через пару секунд."
+		"ua"	"Steam ID ще не підтверджено — спробуйте за кілька секунд."
+	}
+	"Link usage"
+	{
+		"en"	"Usage: {green}!link CODE{default} — take the code from your profile on the site (Settings → Integrations)."
+		"ru"	"Использование: {green}!link КОД{default} — код возьмите в профиле на сайте (Настройки → Интеграции)."
+		"ua"	"Використання: {green}!link КОД{default} — код візьміть у профілі на сайті (Налаштування → Інтеграції)."
+	}
+	"Link ok"
+	{
+		"#format"	"{1:s}"
+		"en"	"Account linked: {green}{1}{default}"
+		"ru"	"Аккаунт привязан: {green}{1}{default}"
+		"ua"	"Акаунт прив'язано: {green}{1}{default}"
+	}
+	"Link pending"
+	{
+		"en"	"Almost done! Confirm the link on the site: Profile → Settings → Linked accounts."
+		"ru"	"Почти готово! Подтвердите привязку на сайте: Профиль → Настройки → Привязанные аккаунты."
+		"ua"	"Майже готово! Підтвердьте прив'язку на сайті: Профіль → Налаштування → Прив'язані акаунти."
+	}
+	"Link code invalid"
+	{
+		"en"	"The code is wrong or expired. Get a new one on the site."
+		"ru"	"Код неверный или устарел. Получите новый на сайте."
+		"ua"	"Код неправильний або застарів. Отримайте новий на сайті."
+	}
+	"Already linked"
+	{
+		"en"	"This Steam account is already linked to another site account."
+		"ru"	"Этот Steam-аккаунт уже привязан к другому аккаунту на сайте."
+		"ua"	"Цей Steam-акаунт уже прив'язано до іншого акаунта на сайті."
+	}
+	"Not linked"
+	{
+		"en"	"Your account is not linked. Type {green}!link CODE{default} (the code is in your profile on the site)."
+		"ru"	"Аккаунт не привязан. Введите {green}!link КОД{default} (код — в профиле на сайте)."
+		"ua"	"Акаунт не прив'язано. Введіть {green}!link КОД{default} (код — у профілі на сайті)."
+	}
+	"Balance"
+	{
+		"#format"	"{1:s},{2:s}"
+		"en"	"Balance: {green}{1} {2}{default}"
+		"ru"	"Баланс: {green}{1} {2}{default}"
+		"ua"	"Баланс: {green}{1} {2}{default}"
+	}
+	"Insufficient funds"
+	{
+		"en"	"Not enough money on your balance."
+		"ru"	"Недостаточно средств на балансе."
+		"ua"	"Недостатньо коштів на балансі."
+	}
+	"Open link"
+	{
+		"#format"	"{1:s}"
+		"en"	"Link (also printed in your console): {green}{1}"
+		"ru"	"Ссылка (продублирована в консоль): {green}{1}"
+		"ua"	"Посилання (продубльовано в консоль): {green}{1}"
+	}
+	"Login hint"
+	{
+		"en"	"The link works once within 10 minutes. Do not share it — it signs in as you."
+		"ru"	"Ссылка одноразовая и живёт 10 минут. Никому не передавайте — она входит под вашим аккаунтом."
+		"ua"	"Посилання одноразове й діє 10 хвилин. Нікому не передавайте — воно входить під вашим акаунтом."
+	}
+	"Menu empty"
+	{
+		"en"	"Nothing here yet."
+		"ru"	"Здесь пока пусто."
+		"ua"	"Тут поки порожньо."
+	}
+	"Menu disabled"
+	{
+		"en"	"The in-game menu is switched off for this server."
+		"ru"	"Игровое меню на этом сервере выключено."
+		"ua"	"Ігрове меню на цьому сервері вимкнено."
+	}
+	"Toggle on"
+	{
+		"en"	"On"
+		"ru"	"Вкл"
+		"ua"	"Увімк"
+	}
+	"Toggle off"
+	{
+		"en"	"Off"
+		"ru"	"Выкл"
+		"ua"	"Вимк"
+	}
+	"Confirm yes"
+	{
+		"en"	"Yes"
+		"ru"	"Да"
+		"ua"	"Так"
+	}
+	"Confirm no"
+	{
+		"en"	"No"
+		"ru"	"Нет"
+		"ua"	"Ні"
+	}
+	"Cooldown"
+	{
+		"en"	"Please wait a moment."
+		"ru"	"Подождите немного."
+		"ua"	"Зачекайте трохи."
+	}
+	"Request failed"
+	{
+		"#format"	"{1:s}"
+		"en"	"Request failed ({1})."
+		"ru"	"Запрос не выполнен ({1})."
+		"ua"	"Запит не виконано ({1})."
+	}
+	"Report pick player"
+	{
+		"en"	"Report a player"
+		"ru"	"Пожаловаться на игрока"
+		"ua"	"Поскаржитися на гравця"
+	}
+	"Report pick reason"
+	{
+		"#format"	"{1:s}"
+		"en"	"{1}: what happened?"
+		"ru"	"{1}: что случилось?"
+		"ua"	"{1}: що сталося?"
+	}
+	"Report nobody"
+	{
+		"en"	"There's nobody to report."
+		"ru"	"Жаловаться не на кого."
+		"ua"	"Скаржитися нема на кого."
+	}
+	"Report self"
+	{
+		"en"	"You can't report yourself."
+		"ru"	"На себя пожаловаться нельзя."
+		"ua"	"На себе поскаржитися не можна."
+	}
+	"Report gone"
+	{
+		"en"	"That player has already left."
+		"ru"	"Игрок уже вышел с сервера."
+		"ua"	"Гравець уже вийшов із сервера."
+	}
+	"Report sent"
+	{
+		"#format"	"{1:s}"
+		"en"	"Report on {green}{1}{default} sent to the moderators."
+		"ru"	"Жалоба на {green}{1}{default} отправлена модераторам."
+		"ua"	"Скаргу на {green}{1}{default} надіслано модераторам."
+	}
+	"Report same"
+	{
+		"#format"	"{1:d}"
+		"en"	"You've already reported this player. Try again in {1} s."
+		"ru"	"Вы уже жаловались на этого игрока. Повторить можно через {1} с."
+		"ua"	"Ви вже скаржилися на цього гравця. Повторити можна через {1} с."
+	}
+	"Report many"
+	{
+		"#format"	"{1:d}"
+		"en"	"Too many reports. Try again in {1} s."
+		"ru"	"Слишком много жалоб. Попробуйте через {1} с."
+		"ua"	"Забагато скарг. Спробуйте за {1} с."
+	}
+	"Reason wallhack"
+	{
+		"en"	"Wallhack, cheats"
+		"ru"	"ВХ, читы"
+		"ua"	"ВХ, чити"
+	}
+	"Reason aimbot"
+	{
+		"en"	"Aimbot"
+		"ru"	"Аимбот"
+		"ua"	"Аімбот"
+	}
+	"Reason abuse"
+	{
+		"en"	"Insults, toxic chat"
+		"ru"	"Оскорбления, токсичность"
+		"ua"	"Образи, токсичність"
+	}
+	"Reason grief"
+	{
+		"en"	"Griefing, teamkills"
+		"ru"	"Гриферство, убийства своих"
+		"ua"	"Гриферство, вбивства своїх"
+	}
+	"Reason other"
+	{
+		"en"	"Other"
+		"ru"	"Другое"
+		"ua"	"Інше"
+	}
+	"Setup usage"
+	{
+		"en"	"Usage: sm_flute_setup <site url> <server token>"
+		"ru"	"Использование: sm_flute_setup <адрес сайта> <токен сервера>"
+		"ua"	"Використання: sm_flute_setup <адреса сайту> <токен сервера>"
+	}
+}

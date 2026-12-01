@@ -1,0 +1,115 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compile:
+    name: Compile (SourceMod ${{ matrix.sm }})
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        sm: ["1.11", "1.12"]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - run: SM_BRANCH=${{ matrix.sm }} bash connect/tools/build.sh
+      - run: SM_BRANCH=${{ matrix.sm }} bash demos/tools/build.sh
+
+  pure-tests:
+    # SHA-256 / HMAC / SteamID helpers of connect, chunk math / retries / JSON escaping of demos, in the bare SourcePawn VM
+    name: Pure tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        id: spshell
+        with:
+          path: .tools/spshell
+          key: spshell-ff3d136903
+      - name: Build spshell
+        if: steps.spshell.outputs.cache-hit != 'true'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq clang
+          pip3 install git+https://github.com/alliedmodders/ambuild@5b0aa725beef33c9cf6a1b00659a010c3d9120d3
+          git clone https://github.com/alliedmodders/sourcepawn /tmp/sourcepawn
+          git -C /tmp/sourcepawn checkout -q ff3d1369031b6f827560ee3e87ed3c321345f3e7
+          git -C /tmp/sourcepawn submodule update -q --init --recursive
+          mkdir -p /tmp/sourcepawn/build && cd /tmp/sourcepawn/build
+          CC=clang CXX=clang++ python3 ../configure.py --enable-optimize --targets=x86_64
+          ambuild
+          mkdir -p "$GITHUB_WORKSPACE/.tools/spshell"
+          cp spshell/linux-x86_64/spshell "$GITHUB_WORKSPACE/.tools/spshell/"
+      - name: connect
+        run: |
+          bash connect/tools/build.sh
+          SPCOMP=connect/.tools/sm-1.12/addons/sourcemod/scripting/spcomp SPSHELL=.tools/spshell/spshell bash connect/tools/run-pure-tests.sh
+      - name: demos
+        run: |
+          bash demos/tools/build.sh
+          SPCOMP=demos/.tools/sm-1.12/addons/sourcemod/scripting/spcomp SPSHELL=.tools/spshell/spshell bash demos/tools/run-pure-tests.sh
+      - name: Demos mock receiver smoke test
+        run: bash demos/tools/mock-smoke.sh
+
+  demos-e2e:
+    # Real CS:S dedicated server + Metamod:Source + SourceMod 1.12 + SteamWorks + demos/tools/mock_demos.py
+    name: Demos on a real CS:S server
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: demos
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: 32-bit runtime
+        run: |
+          sudo dpkg --add-architecture i386
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq lib32gcc-s1 lib32stdc++6 libc6:i386 lib32z1
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: ~/css
+          key: css-232330-v1
+      - name: CS:S dedicated server (steamcmd app 232330)
+        run: |
+          mkdir -p ~/steamcmd
+          curl -fsSL https://steamcdn-a.akamaihd.net/client/installer/steamcmd_linux.tar.gz | tar -xz -C ~/steamcmd
+          # steamcmd fails now and then with "Missing configuration" on a fresh runner: retry
+          for attempt in 1 2 3 4; do
+            ~/steamcmd/steamcmd.sh +force_install_dir "$HOME/css" +login anonymous +app_update 232330 validate +quit || true
+            [ -f "$HOME/css/srcds_linux" ] && break
+          done
+          mkdir -p ~/.steam/sdk32 && cp ~/steamcmd/linux32/steamclient.so ~/.steam/sdk32/
+          ls "$HOME/css"
+      - run: bash tools/build.sh
+      - run: python3 tools/e2e_srcds.py
+      - name: Server log
+        if: always()
+        run: tail -200 /tmp/srcds-e2e.log || true
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [compile, pure-tests, demos-e2e]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Build and package
+        run: |
+          v="${GITHUB_REF_NAME#v}"
+          bash connect/tools/build.sh && bash connect/tools/package.sh
+          bash demos/tools/build.sh && bash demos/tools/package.sh
+          mkdir -p dist
+          cp connect/dist/FluteSourceConnect.zip "dist/flute-source-sourcemod-$v.zip"
+          cp demos/dist/FluteSourceDemos.zip "dist/flute-source-demos-sourcemod-$v.zip"
+      - uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2
+        with:
+          files: dist/*.zip
+          generate_release_notes: true
+          prerelease: ${{ contains(github.ref_name, '-') }}
